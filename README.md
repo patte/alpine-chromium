@@ -56,6 +56,16 @@ services:
       CHROMIUM_ARGS: '--headless --no-sandbox --no-zygote --remote-debugging-port=9223 --disable-crash-reporter --no-crashpad'
 ```
 
+### WebGL
+Without a GPU, WebGL and WebGPU may be unavailable by default. If your page needs WebGL (e.g. for maps or charts), add `--enable-unsafe-swiftshader` to `CHROMIUM_ARGS`. This lets SwiftShader render WebGL on the CPU.
+
+Only use this flag with trusted content. It [reduces Chromium's security guarantees](https://chromium.googlesource.com/chromium/src/+/main/docs/gpu/swiftshader.md#automatic-swiftshader-webgl-fallback-is-deprecated).
+
+```yaml
+    environment:
+      CHROMIUM_ARGS: '--headless --remote-debugging-port=9223 --disable-crash-reporter --no-crashpad --disable-extensions --hide-scrollbars --enable-unsafe-swiftshader'
+```
+
 ### Puppeteer
 Connect puppeteer to the running container:
 ```ts
