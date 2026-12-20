@@ -23,6 +23,9 @@ RUN rm /etc/fonts/conf.d/44-wqy-zenhei.conf
 COPY fonts.conf /etc/fonts/local.conf
 RUN fc-cache -f -v
 
+# applies to every chromium-browser launch, whatever CHROMIUM_ARGS holds
+COPY chromium-gpu-cache.conf /etc/chromium/gpu-cache.conf
+
 # add user chrome
 RUN mkdir -p /usr/src/app \
   && adduser -D chrome \
