@@ -7,7 +7,7 @@ This is a fork of [jlandure/alpine-chrome](https://github.com/jlandure/alpine-ch
 
 Features:
 - [x] alpine 3.25, chromium 158+
-- [x] Image size: ~800MB 
+- [x] Image size: ~950MB 
 - [x] Fonts: `font-noto`, `font-noto-emoji`, `font-wqy-zenhei`, `ttf-freefont` — the generic families (`sans-serif`, `serif`, `monospace`) resolve to Noto; WenQuanYi serves CJK via fallback
 - [x] Works with or without `--no-sandbox` thanks to a seccomp profile 
 - [x] socat to access debug port (because chromium removed `remote-debugging-address=0.0.0.0`)
