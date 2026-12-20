@@ -23,7 +23,9 @@ RUN rm /etc/fonts/conf.d/44-wqy-zenhei.conf
 COPY fonts.conf /etc/fonts/local.conf
 RUN fc-cache -f -v
 
-# applies to every chromium-browser launch, whatever CHROMIUM_ARGS holds
+# Disable the GPU shader disk cache in the launcher so the flag also
+# applies with custom CHROMIUM_ARGS or when running $CHROME_BIN directly.
+# gpu-cache.conf must load after chromium.conf, which resets CHROMIUM_FLAGS.
 COPY chromium-gpu-cache.conf /etc/chromium/gpu-cache.conf
 
 # add user chrome
