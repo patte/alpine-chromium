@@ -1,4 +1,4 @@
-FROM alpine:3.24
+FROM alpine:3.25
 
 # chromium-swiftshader provides the vk_swiftshader Vulkan ICD: since
 # Chromium 150, ANGLE's SwiftShader backend initializes via Vulkan and the
